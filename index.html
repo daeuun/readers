@@ -81,6 +81,7 @@
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <a href="#about" class="text-slate-300 hover:text-amber-400 transition-colors">동호회 소개</a>
                 <a href="#current-book" class="text-slate-300 hover:text-amber-400 transition-colors">이번 주 책</a>
+                <a href="#reading-assistant" class="text-amber-400 font-semibold hover:text-amber-300 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i> 독서도우미</a>
                 <a href="#timeline" class="text-slate-300 hover:text-amber-400 transition-colors">타임테이블</a>
                 <a href="#reviews" class="text-slate-300 hover:text-amber-400 transition-colors">참여 후기</a>
                 <a href="#faq" class="text-slate-300 hover:text-amber-400 transition-colors">FAQ</a>
@@ -104,6 +105,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
             <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400">동호회 소개</a>
             <a href="#current-book" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400">이번 주 책</a>
+            <a href="#reading-assistant" class="block px-3 py-2 rounded-md text-base font-medium text-amber-400 bg-amber-500/10 hover:bg-slate-800">✨ 독서도우미 (New)</a>
             <a href="#timeline" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400">타임테이블</a>
             <a href="#reviews" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400">참여 후기</a>
             <a href="#faq" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400">FAQ</a>
@@ -375,6 +377,244 @@
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- Reading Assistant / 독서도우미 Interactive Section -->
+    <section id="reading-assistant" class="py-20 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white relative border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-sparkles text-amber-400"></i> Smart Reading Toolkit
+                </span>
+                <h2 class="text-3xl font-black sm:text-4xl text-white">등대 스마트 독서도우미</h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                    완독을 돕는 페이스 계산기부터 모임 발제 질문 추출, 나에게 딱 맞는 도서 추천까지 한 번에 활용해 보세요.
+                </p>
+            </div>
+
+            <!-- Tab Buttons Navigation -->
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex p-1.5 bg-slate-950/80 rounded-2xl border border-slate-700/80 shadow-inner max-w-full overflow-x-auto custom-scrollbar">
+                    <button type="button" id="tab-btn-calculator" class="assistant-tab-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2 whitespace-nowrap bg-amber-500 text-slate-950 shadow-md">
+                        <i class="fa-solid fa-calculator"></i> 완독 페이스 계산기
+                    </button>
+                    <button type="button" id="tab-btn-generator" class="assistant-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-comments text-amber-400"></i> 발제 & 토론 카드
+                    </button>
+                    <button type="button" id="tab-btn-recommender" class="assistant-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-compass text-ocean-400"></i> 맞춤 도서 추천
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                
+                <!-- Tool 1: 완독 페이스 계산기 -->
+                <div id="tab-content-calculator" class="assistant-tab-content block">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm">1</span>
+                                하루 독서량 계산기
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                읽고자 하는 책의 전체 페이지 수와 현재 읽은 위치를 입력해 보세요. 금요일 모임 시각까지 하루에 읽어야 할 분량을 실시간으로 안내해 드립니다.
+                            </p>
+
+                            <div class="space-y-4 pt-2">
+                                <div>
+                                    <label for="calc-total-pages" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">총 페이지 수</label>
+                                    <input type="number" id="calc-total-pages" value="380" placeholder="예: 380" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                                </div>
+                                <div>
+                                    <label for="calc-read-pages" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">현재 읽은 페이지</label>
+                                    <input type="number" id="calc-read-pages" value="80" placeholder="예: 80" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                                </div>
+                                <div>
+                                    <label for="calc-days-left" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">모임까지 남은 기간 (일)</label>
+                                    <input type="number" id="calc-days-left" value="5" min="1" max="30" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                                </div>
+                                <button type="button" id="btn-calculate-pace" class="w-full py-3 rounded-xl font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition-all shadow-lg text-sm">
+                                    <i class="fa-solid fa-calculator mr-1"></i> 페이스 계산하기
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Result Display Panel -->
+                        <div class="lg:col-span-7 bg-slate-900/90 rounded-2xl border border-slate-700 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Reading Goal Summary</span>
+                                <span class="text-xs text-slate-400" id="calc-progress-percentage">달성률 21.0%</span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300 mb-2 font-medium">
+                                    <span>진행 상황</span>
+                                    <span id="calc-page-status">80 / 380 페이지</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div id="calc-progress-bar" class="bg-gradient-to-r from-amber-500 to-ocean-400 h-full transition-all duration-500" style="width: 21.0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80">
+                                    <span class="text-xs text-slate-400 block mb-1"><i class="fa-solid fa-book-open text-amber-400 mr-1"></i> 하루 권장 독서량</span>
+                                    <p class="text-2xl font-black text-white"><span id="calc-daily-pages" class="text-amber-400">60</span> <span class="text-xs font-normal text-slate-400">p/일</span></p>
+                                </div>
+                                <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80">
+                                    <span class="text-xs text-slate-400 block mb-1"><i class="fa-regular fa-clock text-ocean-400 mr-1"></i> 하루 권장 읽기 시간</span>
+                                    <p class="text-2xl font-black text-white"><span id="calc-daily-time" class="text-ocean-400">약 45</span> <span class="text-xs font-normal text-slate-400">분/일</span></p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
+                                <p id="calc-tip-text">
+                                    출퇴근 길 20분, 점심 25분씩 나누어 읽으시면 모임 전까지 편안하게 완독하실 수 있습니다!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool 2: 발제 & 토론 카드 생성기 -->
+                <div id="tab-content-generator" class="assistant-tab-content hidden">
+                    <div class="space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-ocean-500/20 text-ocean-400 flex items-center justify-center text-sm">2</span>
+                                    AI 모임 발제 & 토론 질문 추출기
+                                </h3>
+                                <p class="text-slate-300 text-sm mt-1">
+                                    원하는 핵심 키워드를 선택하여 정기 모임에서 나눌 토론 카드를 자동으로 뽑아보세요.
+                                </p>
+                            </div>
+                            
+                            <select id="discussion-topic-select" class="bg-slate-900 text-white border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                                <option value="thinking">《생각에 관한 생각》 (이번 주 도서)</option>
+                                <option value="business">비즈니스 전략 및 리더십</option>
+                                <option value="worklife">일하는 방식과 몰입/커리어</option>
+                            </select>
+                        </div>
+
+                        <!-- Generated Question Cards Grid -->
+                        <div id="question-cards-container" class="grid md:grid-cols-3 gap-6 pt-2">
+                            <!-- Card 1 -->
+                            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700/80 hover:border-amber-400/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 text-xs font-bold mb-3">질문 01 · 직관 vs 논리</span>
+                                    <h4 class="font-bold text-white text-base leading-snug">업무 시 System 1(직관)에만 의존해 착오를 겪었던 경험이 있나요?</h4>
+                                    <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                                        스피드가 중요한 순간과 신중한 검증이 필요한 순간을 어떻게 구분하여 판단하는지 서로 공유해 보세요.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
+                                    <span>추천 토론 시간: 15분</span>
+                                    <button type="button" class="copy-card-btn text-amber-400 hover:underline" data-card="질문 01: 업무 시 System 1(직관)에만 의존해 착오를 겪었던 경험이 있나요?">복사하기</button>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700/80 hover:border-ocean-400/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded bg-ocean-500/10 text-ocean-300 text-xs font-bold mb-3">질문 02 · 확증 편향</span>
+                                    <h4 class="font-bold text-white text-base leading-snug">프로젝트 기획 중 자신도 모르게 '확증 편향'에 빠졌던 순간은?</h4>
+                                    <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                                        내가 지지하는 가설에 유리한 데이터만 수집했던 경험과 이를 객관화하기 위한 가이드를 논의해 봅시다.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
+                                    <span>추천 토론 시간: 15분</span>
+                                    <button type="button" class="copy-card-btn text-amber-400 hover:underline" data-card="질문 02: 프로젝트 기획 중 자신도 모르게 확증 편향에 빠졌던 순간은?">복사하기</button>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700/80 hover:border-emerald-400/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 text-xs font-bold mb-3">질문 03 · 실전 적용</span>
+                                    <h4 class="font-bold text-white text-base leading-snug">우리 팀의 의사결정 프로세스에 도입할 만한 아이디어 1가지!</h4>
+                                    <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                                        사전 부검(Pre-mortem) 기법 등 회사의 의사결정 문화에 바로 적용할 실용적 액션 플랜을 도출합니다.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
+                                    <span>추천 토론 시간: 15분</span>
+                                    <button type="button" class="copy-card-btn text-amber-400 hover:underline" data-card="질문 03: 우리 팀 의사결정 프로세스에 도입할 만한 아이디어 1가지">복사하기</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool 3: 취향 맞춤 사내 추천도서 퀴즈 -->
+                <div id="tab-content-recommender" class="assistant-tab-content hidden">
+                    <div class="max-w-2xl mx-auto space-y-6">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-white flex items-center justify-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">3</span>
+                                나에게 필요한 책 찾아보기
+                            </h3>
+                            <p class="text-slate-300 text-sm mt-1">
+                                현재 어떤 성장을 원하시나요? 간단한 선택으로 딱 맞는 독서 목록을 추천합니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900/90 rounded-2xl border border-slate-700 p-6 sm:p-8 space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-3">Q1. 지금 가장 얻고 싶은 인사이트는?</label>
+                                <div class="grid sm:grid-cols-3 gap-3" id="rec-q1-group">
+                                    <button type="button" class="rec-option-btn p-3 rounded-xl bg-slate-800 border border-slate-700 hover:border-amber-400 text-xs text-slate-200 font-medium active text-amber-400 border-amber-400" data-val="planning">
+                                        🧠 기획 & 문제해결
+                                    </button>
+                                    <button type="button" class="rec-option-btn p-3 rounded-xl bg-slate-800 border border-slate-700 hover:border-amber-400 text-xs text-slate-200 font-medium" data-val="leadership">
+                                        🤝 소통 & 리더십
+                                    </button>
+                                    <button type="button" class="rec-option-btn p-3 rounded-xl bg-slate-800 border border-slate-700 hover:border-amber-400 text-xs text-slate-200 font-medium" data-val="refresh">
+                                        🌿 일상 리프레시
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-3">Q2. 선호하는 독서 스타일은?</label>
+                                <div class="grid sm:grid-cols-2 gap-3" id="rec-q2-group">
+                                    <button type="button" class="rec-option-btn p-3 rounded-xl bg-slate-800 border border-slate-700 hover:border-amber-400 text-xs text-slate-200 font-medium active text-amber-400 border-amber-400" data-val="fast">
+                                        ⚡ 가볍고 빠르게 핵심 위주
+                                    </button>
+                                    <button type="button" class="rec-option-btn p-3 rounded-xl bg-slate-800 border border-slate-700 hover:border-amber-400 text-xs text-slate-200 font-medium" data-val="deep">
+                                        🔍 깊이 있게 사색하며 완독
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="button" id="btn-find-recommendation" class="w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-ocean-500 to-emerald-500 hover:from-ocean-400 hover:to-emerald-400 text-white transition-all shadow-lg text-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> 추천 도서 확인하기
+                            </button>
+                        </div>
+
+                        <!-- Recommendation Result Display -->
+                        <div id="recommendation-result-box" class="bg-amber-500/10 rounded-2xl border border-amber-500/30 p-6 flex flex-col sm:flex-row items-center gap-6">
+                            <div class="w-20 h-28 bg-gradient-to-br from-amber-500 to-amber-700 rounded-lg flex items-center justify-center text-slate-950 font-bold text-xs text-center p-2 shadow-lg flex-shrink-0">
+                                추천 도서<br/>커버
+                            </div>
+                            <div class="space-y-2 text-center sm:text-left">
+                                <span class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-bold text-[11px]">추천 Match 98%</span>
+                                <h4 id="rec-book-title" class="text-xl font-extrabold text-white">《도둑맞은 집중력》 — 요한 하리</h4>
+                                <p id="rec-book-desc" class="text-xs text-slate-300 leading-relaxed">
+                                    디지털 환경 속 집중력 위기의 원인을 파헤치고, 업무와 일상에서 깊은 몰입감을 되찾는 구체적 해법을 제공하는 도서입니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -801,6 +1041,180 @@
 
             updateCountdown();
             setInterval(updateCountdown, 1000);
+
+            // ----------------------------------------------------
+            // 2.5 스마트 독서도우미 (Reading Assistant) 기능 로직
+            // ----------------------------------------------------
+            
+            // (1) 탭 전환 로직
+            const tabBtns = document.querySelectorAll('.assistant-tab-btn');
+            const tabContents = document.querySelectorAll('.assistant-tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md', 'active');
+                        b.classList.add('text-slate-400');
+                    });
+                    tabContents.forEach(c => c.classList.add('hidden'));
+
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md', 'active');
+                    btn.classList.remove('text-slate-400');
+
+                    const targetId = btn.id.replace('tab-btn-', 'tab-content-');
+                    const targetContent = document.getElementById(targetId);
+                    if (targetContent) targetContent.classList.remove('hidden');
+                });
+            });
+
+            // (2) 하루 독서량 계산기
+            const btnCalc = document.getElementById('btn-calculate-pace');
+            if (btnCalc) {
+                btnCalc.addEventListener('click', () => {
+                    const totalPages = parseInt(document.getElementById('calc-total-pages').value) || 0;
+                    const readPages = parseInt(document.getElementById('calc-read-pages').value) || 0;
+                    const daysLeft = parseInt(document.getElementById('calc-days-left').value) || 1;
+
+                    if (totalPages <= 0 || daysLeft <= 0) {
+                        alert('올바른 숫자 값을 입력해 주세요.');
+                        return;
+                    }
+
+                    const remainingPages = Math.max(0, totalPages - readPages);
+                    const dailyPages = Math.ceil(remainingPages / daysLeft);
+                    const estimatedMinutes = Math.ceil(dailyPages * 0.75); // 약 페이지당 0.75분 계산
+                    const progressRatio = Math.min(100, Math.max(0, (readPages / totalPages) * 100)).toFixed(1);
+
+                    document.getElementById('calc-progress-percentage').textContent = `달성률 ${progressRatio}%`;
+                    document.getElementById('calc-page-status').textContent = `${readPages} / ${totalPages} 페이지`;
+                    document.getElementById('calc-progress-bar').style.width = `${progressRatio}%`;
+                    document.getElementById('calc-daily-pages').textContent = dailyPages;
+                    document.getElementById('calc-daily-time').textContent = `약 ${estimatedMinutes}`;
+
+                    const tipElement = document.getElementById('calc-tip-text');
+                    if (progressRatio >= 100) {
+                        tipElement.textContent = '🎉 이미 완독을 하셨습니다! 정기 모임에서 멋진 소감 기대할게요!';
+                    } else if (dailyPages > 100) {
+                        tipElement.textContent = '⚠️ 모임 전까지 읽어야 할 양이 다소 많습니다. 핵심 오디오북 요약이나 발제 카드를 참고해 모임에 참여해 보세요!';
+                    } else {
+                        tipElement.textContent = `출퇴근 길 또는 점심시간에 매일 약 ${Math.ceil(estimatedMinutes/2)}분씩 2회 나누어 읽으시면 모임 전 완독 가능합니다!`;
+                    }
+                });
+            }
+
+            // (3) AI 발제 토론 카드 토픽 변경 및 복사 기능
+            const topicSelect = document.getElementById('discussion-topic-select');
+            const cardsContainer = document.getElementById('question-cards-container');
+
+            const cardTemplates = {
+                thinking: [
+                    { num: '01', tag: '직관 vs 논리', q: '업무 시 System 1(직관)에만 의존해 착오를 겪었던 경험이 있나요?', desc: '스피드가 중요한 순간과 신중한 검증이 필요한 순간을 구분하는 나만의 가이드를 공유해 보세요.' },
+                    { num: '02', tag: '확증 편향', q: '프로젝트 기획 중 자신도 모르게 "확증 편향"에 빠졌던 순간은?', desc: '내가 원하는 방향에 유리한 자료만 찾게 되었을 때 이를 극복하는 팀원 간 검증 장치를 논의합니다.' },
+                    { num: '03', tag: '실전 적용', q: '우리 팀의 의사결정 프로세스에 바로 적용해 볼 점 1가지!', desc: '사전 부검(Pre-mortem) 기법 등 비즈니스 실패율을 줄이는 행동 방식을 토론합니다.' }
+                ],
+                business: [
+                    { num: '01', tag: '우선순위', q: '중요하지만 긴급하지 않은 일(Q2)을 지속적으로 챙기는 노하우는?', desc: '업무의 시급성에 밀리지 않고 장기적 성장을 도모하는 과제 관리 습관을 공유합니다.' },
+                    { num: '02', tag: '피드백 문화', q: '솔직하면서도 상대방의 성장을 돕는 신뢰 기반 피드백 모범 사례는?', desc: '상호 존중을 유지하며 정교한 피드백을 주고받았던 인상적인 경험을 나눕니다.' },
+                    { num: '03', tag: '고객 중심', q: '우리 제품/서비스 이용자 관점에서 발견한 가장 큰 페인 포인트는?', desc: '숫자 뒤에 숨겨진 진짜 고객 의도를 읽어내는 관점 변환 방식을 제안해 봅니다.' }
+                ],
+                worklife: [
+                    { num: '01', tag: '몰입 환경', q: '하루 중 내가 가장 높은 몰입도(Flow)를 발휘하는 골든 타임은?', desc: '집중력을 저해하는 알림 요인을 제거하고 생산성을 최고로 끌어올리는 팁을 찾습니다.' },
+                    { num: '02', tag: '회복 탄력성', q: '번아웃 신호가 왔을 때 나 자신을 리프레시하는 나만의 리츄얼은?', desc: '치열한 업무 일정 사이 지속 가능한 에너지를 유지해 주는 활력 습관을 나눕니다.' },
+                    { num: '03', tag: '동료애', q: '타 부서 동료와 협업 시 서로의 업무 스타일을 빠르게 파악하는 법!', desc: '원활한 커뮤니케이션을 통해 부서 간 장벽을 허무는 실제 소통 노하우를 논의합니다.' }
+                ]
+            };
+
+            if (topicSelect && cardsContainer) {
+                topicSelect.addEventListener('change', (e) => {
+                    const selected = e.target.value;
+                    const items = cardTemplates[selected] || cardTemplates.thinking;
+
+                    cardsContainer.innerHTML = items.map(item => `
+                        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700/80 hover:border-amber-400/50 transition-all flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 text-xs font-bold mb-3">질문 ${item.num} · ${item.tag}</span>
+                                <h4 class="font-bold text-white text-base leading-snug">${item.q}</h4>
+                                <p class="text-xs text-slate-400 mt-3 leading-relaxed">${item.desc}</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
+                                <span>추천 토론 시간: 15분</span>
+                                <button type="button" class="copy-card-btn text-amber-400 hover:underline" data-card="질문 ${item.num}: ${item.q}">복사하기</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    attachCopyEvents();
+                });
+            }
+
+            function attachCopyEvents() {
+                document.querySelectorAll('.copy-card-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const textToCopy = btn.getAttribute('data-card');
+                        const tempInput = document.createElement('textarea');
+                        tempInput.value = textToCopy;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+
+                        const originalText = btn.textContent;
+                        btn.textContent = '✓ 복사완료';
+                        btn.classList.add('text-emerald-400');
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.classList.remove('text-emerald-400');
+                        }, 2000);
+                    });
+                });
+            }
+            attachCopyEvents();
+
+            // (4) 추천 도서 퀴즈 버튼 핸들러
+            const recQ1Btns = document.querySelectorAll('#rec-q1-group .rec-option-btn');
+            const recQ2Btns = document.querySelectorAll('#rec-q2-group .rec-option-btn');
+            const btnFindRec = document.getElementById('btn-find-recommendation');
+
+            function setupOptionGroup(btnList) {
+                btnList.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        btnList.forEach(b => b.classList.remove('active', 'text-amber-400', 'border-amber-400'));
+                        btn.classList.add('active', 'text-amber-400', 'border-amber-400');
+                    });
+                });
+            }
+            setupOptionGroup(recQ1Btns);
+            setupOptionGroup(recQ2Btns);
+
+            if (btnFindRec) {
+                btnFindRec.addEventListener('click', () => {
+                    const q1Val = document.querySelector('#rec-q1-group .rec-option-btn.active')?.dataset.val || 'planning';
+                    
+                    const recDatabase = {
+                        planning: {
+                            title: "《도둑맞은 집중력》 — 요한 하리",
+                            desc: "디지털 기기와 수많은 알림에 빼앗긴 나의 산만한 마음을 되찾고 업무에 깊이 몰입하는 기획 인사이트를 제공합니다."
+                        },
+                        leadership: {
+                            title: "《데일 카네기 인간관계론》 — 데일 카네기",
+                            desc: "조직 내 타인과의 신뢰를 구축하고 설득력 있는 리더십을 발휘하는 불변의 커뮤니케이션 정석 원칙입니다."
+                        },
+                        refresh: {
+                            title: "《물고기는 존재하지 않는다》 — 룰루 밀러",
+                            desc: "경직된 생각의 틀을 부수고 인생과 시각을 유연하게 다듬어 주는 경이롭고 지적인 에세이입니다."
+                        }
+                    };
+
+                    const selectedBook = recDatabase[q1Val] || recDatabase.planning;
+                    
+                    document.getElementById('rec-book-title').textContent = selectedBook.title;
+                    document.getElementById('rec-book-desc').textContent = selectedBook.desc;
+                    
+                    const box = document.getElementById('recommendation-result-box');
+                    box.classList.add('scale-105', 'transition-transform');
+                    setTimeout(() => box.classList.remove('scale-105'), 300);
+                });
+            }
 
             // 3. FAQ Accordion Logic
             const faqToggles = document.querySelectorAll('.faq-toggle');
